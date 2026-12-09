@@ -1,0 +1,55 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class mainSortingAnim extends StatefulWidget {
+  final List<int> list;
+  final int? i;
+  final int? j;
+  const mainSortingAnim({super.key, required this.list,this.i, this.j});
+
+  @override
+  State<mainSortingAnim> createState() => _mainSortingAnimState();
+}
+
+class _mainSortingAnimState extends State<mainSortingAnim> {
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Stack(
+          children: List.generate(widget.list.length, (index) {
+            double left = index * 12.0;
+
+            if (widget.i != null ) {
+              // if (index == widget.i) left = widget.j! * 12.0;
+              if (index == widget.j) left = widget.i! * 12.0;
+            }
+
+
+            // final bool isSwapped = index == widget.i || (widget.j != null && index == widget.j);
+            final bool isSwapped = index == widget.i;
+            return AnimatedPositioned(
+              key: ValueKey(index),
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              left: left,
+              bottom: 0,
+              child: Container(
+                width: 10,
+                height: widget.list[index] * 4.0,
+                decoration: BoxDecoration(
+                  color: isSwapped ? Colors.red : Colors.brown,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(4),
+                    topRight: Radius.circular(4),
+                  ),
+                ),
+              ),
+            );
+          }),
+        );
+
+      },
+    );
+  }
+}
